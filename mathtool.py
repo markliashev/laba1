@@ -1,18 +1,6 @@
-"""
-mathtool — консольное приложение для решения алгебраических уравнений
-вида A*x^2 + B*x + C = 0.
-
-Запуск:
-    python mathtool.py                         вывод справки
-    python mathtool.py --help                  вывод справки
-    python mathtool.py solve                   ввод коэффициентов с клавиатуры
-    python mathtool.py solve -a 1 -b -3 -c 2   решение с заданными коэффициентами
-
-Коэффициенты A, B, C — целые числа, по модулю не превышающие MAX_VALUE.
-"""
-
 import sys
 import math
+from calc import equations as eq
 
 MAX_VALUE = 50000
 
@@ -66,58 +54,10 @@ def convert_to_int(a_str, b_str, c_str):
         sys.exit(1)
     return a, b, c
 
-def validate_range(a, b, c):
-    
-    if abs(a) > MAX_VALUE or abs(b) > MAX_VALUE or abs(c) > MAX_VALUE:
-        print(f"ОШИБКА: значение вне допустимого диапазона. Допустимый диапазон от {MAX_VALUE*(-1)} до {MAX_VALUE}", file=sys.stderr)
-        sys.exit(1)
-
-
-def solve_linear(b, c):
-   
-    if b != 0:
-        print("Уравнение линейное")
-        x = int(-c / b)
-        print(f"x = {x:.3f}")
-    else:
-        
-        print("ОШИБКА: это не уравнение, неизвестное отсутствует", file=sys.stderr)
-        sys.exit(1)
-
-
-def solve_quadratic(a, b, c):
-    
-    print("Уравнение квадратное")
-
-    d = b * b - 4 * a * c
-    print(f"D = {d}")
-
-    if d > 0:
-        x1 = (-b + math.sqrt(d)) / (2 * a)
-        x2 = (-b - math.sqrt(d)) / (2 * a)
-        print(f"x1 = {x1:.3f}")
-        print(f"x2 = {x2:.3f}")
-    elif d == 0:
-        x = -b / (2 * a)
-        print(f"x = {x:.3f}")
-    else:
-        print("Действительных корней нет")
-
-
-def solve(a, b, c):
-  
-    if a == 0:
-        solve_linear(b, c)
-    else:
-        solve_quadratic(a, b, c)
-
-
-
 def main():
     a_str, b_str, c_str = parse_arguments(sys.argv[1:])
     a, b, c = convert_to_int(a_str, b_str, c_str)
-    validate_range(a, b, c)
-    solve(a, b, c)
+    eq.solve(a, b, c, MAX_VALUE)
     sys.exit(0)
 
 if __name__ == "__main__":
