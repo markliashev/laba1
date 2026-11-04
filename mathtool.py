@@ -14,7 +14,7 @@ mathtool — консольное приложение для решения а�
 import sys
 import math
 
-MAX_VALUE = 10000
+MAX_VALUE = 50000
 
 
 def print_help():
@@ -69,7 +69,7 @@ def convert_to_int(a_str, b_str, c_str):
 def validate_range(a, b, c):
     
     if abs(a) > MAX_VALUE or abs(b) > MAX_VALUE or abs(c) > MAX_VALUE:
-        print("ОШИБКА: значение вне допустимого диапазона", file=sys.stderr)
+        print(f"ОШИБКА: значение вне допустимого диапазона. Допустимый диапазон от {MAX_VALUE*(-1)} до {MAX_VALUE}", file=sys.stderr)
         sys.exit(1)
 
 
@@ -77,7 +77,7 @@ def solve_linear(b, c):
    
     if b != 0:
         print("Уравнение линейное")
-        x = -c / b
+        x = int(-c / b)
         print(f"x = {x:.3f}")
     else:
         
