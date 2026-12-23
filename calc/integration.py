@@ -1,11 +1,27 @@
-def function(func, i):
-    match func:
-        case 'ratio': return i/(i+1)
-        case 'root': return (i**2+1)**0.5
+import math
 
-def integrate(func, lbound, ubound, steps):
+MAX_STEPS = 100000
+DIGITS = 4
+
+def func_ratio(x):
+    return x / (x + 1)
+
+
+def func_root(x):
+    return math.sqrt(x * x + 1)
+
+FUNCTIONS = {
+    "ratio": func_ratio,
+    "root": func_root,}
+
+def integrate(func, start, end, steps):
+    if start > end:
+        raise ValueError("нижний предел больше верхнего")
+    if start == end:
+        return 0.0 
+    h = (end - start) / steps
     result = 0
-    step = (ubound-lbound)/steps
     for i in range(steps):
-        result += function(func,lbound+step*i)*step
-    return round(result, 4)
+        x = start + i * h
+        result += func(x) * h
+    return result

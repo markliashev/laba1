@@ -1,19 +1,37 @@
-def function(func, i):
-    match func:
-        case 'third': return 1/(3*(i+1))*(-1)**i
-        case 'sqplus': return 1/((i+1)**2 + 1)*(-1)**i
+import math
 
-def series(func, method, arg):
+MAX_TERMS = 10000
+MAX_EPS = 0.0001
+MAX_ITERATIONS = 100000
+DIGITS = 4
+
+def sign(n):
+    if n % 2 == 0:
+        return -1
+    return 1
+
+def term_sqplus(n):
+    return sign(n) / (n * n + 1)
+
+def term_third(n):
+    return sign(n) / (3 * n)
+
+FORMULAS = {
+    "sqplus": (term_sqplus, "S = 1/(1^2+1) - 1/(2^2+1) + 1/(3^2+1) - ..."),
+    "third":  (term_third,  "S = 1/3 - 1/6 + 1/9 - 1/12 + ..."),
+}
+
+def sum_by_terms(term_func, count):
     result = 0
-    match method:
-        case 'terms':
-            for i in range(arg):
-                result += function(func, i)
-        case 'eps':
-            i = 0
-            while True:
-                addend = function(func, i)
-                result += addend
-                i += 1
-                if abs(addend) < arg: break
-    return round(result,4)
+    for n in range(1, count + 1):
+        result += term_func(n)
+    return result
+
+def sum_by_eps(term_func, eps):
+    result = 0
+    for n in range(1, MAX_ITERATIONS + 1):
+        value = term_func(n)
+        result += value
+        if abs(value) < eps:
+            return result, n
+    raise ValueError("точность не достигнута")
