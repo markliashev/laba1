@@ -5,14 +5,14 @@ MAX_VALUE = 10000
 def check_coefficients(coefficients):
     for name, value in coefficients.items():
         if abs(value) > MAX_VALUE:
-            raise ValueError(f"Ошибка: коэффициент {name} вне допустимого диапазона")
+            raise ValueError(f"коэффициент {name} вне допустимого диапазона. Допустимый диапазон: от -{MAX_VALUE} до {MAX_VALUE}.")
 
 def solve(a, b, c):
     check_coefficients({"A": a, "B": b, "C": c})
 
     if a == 0:
         if b == 0:
-            raise ValueError("Ошибка: это не уравнение")
+            raise ValueError("это не уравнение")
         x = -c / b
         return "линейное", None, [x]
 

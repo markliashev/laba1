@@ -22,10 +22,10 @@ def handle_solve(args):
     kind, d, roots = equation.solve(a, b, c)
 
     if kind == "линейное":
-        print('Линейное')
+        print('Уравнение линейное')
         print(f"x = {roots[0]:.3f}")
     else:
-        print('Квадратное')
+        print('Уравнение квадратное')
         print('D =', d)
         if len(roots) == 2:
             print(f"x1 = {roots[0]:.3f}")
@@ -81,11 +81,11 @@ def handle_series(args):
     return 0
 
 def handle_integrate(args):
-    func = integration.FUNCTIONS[args.func]
+    integration.FUNCTIONS[args.func]
     if not (1 <= args.steps <= integration.MAX_STEPS):
-        raise ValueError("число шагов вне диапазона")
-    result = integration.integrate(func, args.start, args.to, args.steps)
-    print(f"Интеграл: {result:.{integration.DIGITS}f}")
+        raise ValueError(f"число шагов вне диапазона. Максимум {integration.MAX_STEPS}")
+    result = integration.integrate(integration.FUNCTIONS[args.func], args.start, args.to, args.steps)
+    print(f"Интеграл: {round(result,integration.DIGITS)}")
     return 0
 
 def main(argv):
@@ -104,7 +104,7 @@ def main(argv):
         elif args.command == "integrate":
             return handle_integrate(args)
         else:
-            print(f'Ошибка: команда {args.command} ещё не реализована', file=sys.stderr)
+            print(f'Ошибка: команда {args.command} не реализована', file=sys.stderr)
             return 1
     except (ValueError, OSError) as error:
         print(f'ОШИБКА: {error}', file=sys.stderr)

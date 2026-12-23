@@ -20,7 +20,6 @@ def read_numbers(path):
                 return None
             lines.append(line)
         text = "\n".join(lines)
-    
 
     numbers = []
     for word in text.split():
@@ -29,24 +28,20 @@ def read_numbers(path):
         except ValueError:
             raise ValueError(f"{word} не является числом")
         
-        # проверяем конечность
         if not math.isfinite(value):
             raise ValueError(f"{word} не является конечным числом")
         
-        # проверяем диапазон
         if abs(value) > MAX_ABS:
             raise ValueError(f"значение {value} вне допустимого диапазона")
         
         numbers.append(value)
     
-    # проверяем количество
     if len(numbers) == 0:
         raise ValueError("последовательность пуста")
     if len(numbers) > MAX_COUNT:
         raise ValueError(f"слишком много чисел: {len(numbers)} (максимум {MAX_COUNT})")
     
     return numbers
-
 
 def count(values):
     return len(values)
@@ -76,7 +71,7 @@ def sum_of_squared_deviations(values):
         result += (v - m) ** 2
     return result
 
-def variance(values): #Дисперсия по N
+def variance(values):
     return sum_of_squared_deviations(values) / len(values)
 
 def std_dev(values):
